@@ -4,17 +4,20 @@ local map = vim.keymap.set
 
 -- Helper: close current buffer smartly
 local function close_buffer()
+  local cur = vim.fn.bufnr("%")
+  -- Terminal buffers refuse plain :bd because the job is still running.
+  -- Use :bd! for terminals so F5 works the same as for normal buffers.
+  local bd = (vim.bo[cur].buftype == "terminal") and "bd!" or "bd"
   local bufs = vim.fn.getbufinfo({ buflisted = 1 })
   if #bufs == 1 then
-    vim.cmd("bd")
+    vim.cmd(bd)
     return
   end
   local alt = vim.fn.bufnr("#")
-  local cur = vim.fn.bufnr("%")
   if vim.fn.buflisted(alt) == 1 then
-    vim.cmd("b " .. alt .. " | bd " .. cur)
+    vim.cmd("b " .. alt .. " | " .. bd .. " " .. cur)
   elseif vim.fn.buflisted(cur) == 1 then
-    vim.cmd("bprevious! | bd " .. cur)
+    vim.cmd("bprevious! | " .. bd .. " " .. cur)
   else
     vim.cmd("bprevious!")
   end
@@ -129,9 +132,10 @@ end, { desc = "Ag search word (filetype, no test)" })
 -- AsyncRun git blame (visual)
 map("v", "b", async_blame, { desc = "Git blame selection" })
 
--- Claude terminal (only in corp environment)
+-- Claude / Codex terminals (only in corp environment)
 if vim.env.DEVSETTING_CORP == "1" then
   map("n", "<leader>c", "<cmd>botright vsp | vertical resize 80 | se nonu | terminal claude<CR>i", { desc = "Open Claude" })
+  map("n", "<leader>o", "<cmd>botright vsp | vertical resize 80 | se nonu | terminal codex<CR>i",  { desc = "Open Codex" })
 end
 
 -- Shell command in buffer

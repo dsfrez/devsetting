@@ -30,6 +30,9 @@ return {
         vim.fn["quickmenu#append"]("# Claude", "")
         vim.fn["quickmenu#append"]("Open Claude (side)  [<leader>c]", "botright vsp | vertical resize 80 | se nonu | terminal claude", "Open Claude in vertical split")
         vim.fn["quickmenu#append"]("Open Claude (fullscreen)", "enew | se nonu | terminal claude", "Open Claude in full screen")
+        vim.fn["quickmenu#append"]("# Codex", "")
+        vim.fn["quickmenu#append"]("Open Codex (side)  [<leader>o]", "botright vsp | vertical resize 80 | se nonu | terminal codex", "Open Codex in vertical split")
+        vim.fn["quickmenu#append"]("Open Codex (fullscreen)", "enew | se nonu | terminal codex", "Open Codex in full screen")
         -- Send literal Esc byte to a claude terminal (interrupt claude without leaving terminal mode - F6)
         vim.api.nvim_create_user_command("ClaudeSendEsc", function()
           local target_job = nil
