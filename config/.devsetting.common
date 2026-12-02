@@ -19,6 +19,9 @@ fi
 [ -d "$HOME/.local/bin" ] && export PATH=$PATH:$HOME/.local/bin
 export PATH=$PATH:$DEVSETTING_DIR/script
 
+## Timezone ###################################################################
+export TZ=Asia/Seoul
+
 ## Preferences ################################################################
 if [ ! -z $TMUX ]; then
     export TERM=screen-256color
